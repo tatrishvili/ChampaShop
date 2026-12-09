@@ -1,5 +1,6 @@
 {
   "name": "atatrishvili",
+  "version": "0.1.1",
   "type": "module",
   "private": true,
   "scripts": {
@@ -30,6 +31,7 @@
     "@vitest/coverage-v8": "^5.0.1",
     "@vue/test-utils": "^2.5.1",
     "eslint-config-prettier": "^10.1.8",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.9.9",
     "vitest": "^5.0.1",
     "vue-tsc": "^3.3.11"
