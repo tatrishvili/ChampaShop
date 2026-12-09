@@ -14,7 +14,9 @@
     <article v-else-if="product">
       <h1>{{ product.title }}</h1>
       <p>{{ formatCents(eurosToCents(product.price)) }}</p>
-      <p v-if="product.discountPercentage">Badge: {{ discountBadge(product.discountPercentage) }}</p>
+      <p v-if="product.discountPercentage">
+        <span class="discount-badge">{{ discountBadge(product.discountPercentage) }}</span>
+      </p>
       <p>Rating: {{ product.rating }} / 5</p>
 
       <ProductGallery :images="product.images" :title="product.title" />
@@ -78,3 +80,15 @@ useSeoMeta({
   ogImage: () => product.value?.thumbnail ?? ''
 })
 </script>
+
+<style scoped>
+.discount-badge {
+  display: inline-block;
+  background: #d32f2f;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+</style>
