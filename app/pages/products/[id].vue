@@ -30,7 +30,7 @@
 
         <div class="pdp__price-row">
           <span class="pdp__price">{{ formatCents(eurosToCents(product.price)) }}</span>
-          <span v-if="product.discountPercentage" class="pdp__discount">
+          <span v-if="product.discountPercentage" class="pdp__discount discount-badge">
             {{ discountBadge(product.discountPercentage) }}
           </span>
         </div>
