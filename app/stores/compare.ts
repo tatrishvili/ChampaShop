@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, nextTick, ref } from 'vue'
-import { MAX_COMPARE, parseCompareIds } from '../utils/compare'
+import { MAX_COMPARE, parseCompareIds, toggleCompare } from '../utils/compare'
 
 const COOKIE_KEY = 'compare'
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 30 // 30 days
@@ -90,24 +90,24 @@ export const useCompareStore = defineStore('compare', () => {
   const isFull = computed<boolean>(() => ids.value.length >= MAX_COMPARE)
   const isEmpty = computed<boolean>(() => ids.value.length === 0)
 
-  function add(id: number): void {
-    if (!Number.isInteger(id) || id <= 0 || has(id)) return
-    if (ids.value.length >= MAX_COMPARE) {
+  // The add/remove/full rules live in the pure `toggleCompare` (utils/,
+  // unit-tested); the store only persists the result and announces.
+  function toggle(id: number): void {
+    const result = toggleCompare(ids.value, id, MAX_COMPARE)
+    if (result.rejected) {
       void announceFull()
       return
     }
     setAnnouncement('')
-    persist([...ids.value, id])
+    persist(result.ids)
+  }
+
+  function add(id: number): void {
+    if (!has(id)) toggle(id)
   }
 
   function remove(id: number): void {
-    setAnnouncement('')
-    persist(ids.value.filter((existing) => existing !== id))
-  }
-
-  function toggle(id: number): void {
-    if (has(id)) remove(id)
-    else add(id)
+    if (has(id)) toggle(id)
   }
 
   /** Overwrite the selection (used by the "adopt this selection" action). */

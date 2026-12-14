@@ -3,7 +3,8 @@ import {
   MAX_COMPARE,
   compareIdsToParam,
   compareSelectionsEqual,
-  parseCompareIds
+  parseCompareIds,
+  toggleCompare
 } from '../../app/utils/compare'
 
 describe('parseCompareIds', () => {
@@ -61,5 +62,58 @@ describe('compareSelectionsEqual', () => {
     expect(compareSelectionsEqual([3, 17], [3, 18])).toBe(false)
     expect(compareSelectionsEqual([3], [3, 17])).toBe(false)
     expect(compareSelectionsEqual([], [])).toBe(true)
+  })
+})
+
+describe('toggleCompare', () => {
+  it('appends a new id at the end, keeping the order', () => {
+    expect(toggleCompare([3, 17], 42)).toEqual({ ids: [3, 17, 42], rejected: false })
+  })
+
+  it('removes an id that is already selected', () => {
+    expect(toggleCompare([3, 17, 42], 17)).toEqual({ ids: [3, 42], rejected: false })
+  })
+
+  it('starts from an empty list', () => {
+    expect(toggleCompare([], 5)).toEqual({ ids: [5], rejected: false })
+  })
+
+  it(`rejects a ${MAX_COMPARE + 1}th product without changing the list`, () => {
+    expect(toggleCompare([1, 2, 3], 4)).toEqual({ ids: [1, 2, 3], rejected: true })
+  })
+
+  it('still removes an id when the list is full', () => {
+    expect(toggleCompare([1, 2, 3], 2)).toEqual({ ids: [1, 3], rejected: false })
+  })
+
+  it('honours a custom max', () => {
+    expect(toggleCompare([1, 2], 3, 2)).toEqual({ ids: [1, 2], rejected: true })
+    expect(toggleCompare([1], 2, 2)).toEqual({ ids: [1, 2], rejected: false })
+  })
+
+  it('cleans duplicates in the input ("5,5,5" style) before toggling', () => {
+    expect(toggleCompare([5, 5, 5], 6)).toEqual({ ids: [5, 6], rejected: false })
+    expect(toggleCompare([5, 5, 5], 5)).toEqual({ ids: [], rejected: false })
+  })
+
+  it('cleans an over-long input down to the maximum', () => {
+    expect(toggleCompare([1, 2, 3, 4, 5], 9)).toEqual({ ids: [1, 2, 3], rejected: true })
+  })
+
+  it('ignores an invalid id and returns the cleaned list', () => {
+    expect(toggleCompare([1, 2], Number.NaN)).toEqual({ ids: [1, 2], rejected: false })
+    expect(toggleCompare([1, 2], 0)).toEqual({ ids: [1, 2], rejected: false })
+    expect(toggleCompare([1, 2], -3)).toEqual({ ids: [1, 2], rejected: false })
+    expect(toggleCompare([1, 2], 1.5)).toEqual({ ids: [1, 2], rejected: false })
+  })
+
+  it('drops invalid entries from the input list', () => {
+    expect(toggleCompare([0, -1, 2.5, 7], 8)).toEqual({ ids: [7, 8], rejected: false })
+  })
+
+  it('does not mutate the input array', () => {
+    const ids = [1, 2]
+    toggleCompare(ids, 3)
+    expect(ids).toEqual([1, 2])
   })
 })
