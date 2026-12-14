@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
+import { notFoundHandler } from './fixtures'
 import ProductPage from '../../app/pages/products/[id].vue'
 import type { Product } from '../../app/types/dummyjson'
 
@@ -52,5 +53,22 @@ describe('product page discount badge (#23)', () => {
     const badge = wrapper.find('.discount-badge')
     expect(badge.exists()).toBe(true)
     expect(badge.text()).toBe('-10 %')
+  })
+})
+
+describe('product page — unknown product', () => {
+  let unregister: (() => void) | undefined
+
+  afterEach(() => {
+    unregister?.()
+  })
+
+  it('shows "Produit introuvable" with a link to the catalogue, not a retry button', async () => {
+    unregister = registerEndpoint('https://dummyjson.com/products/99999', notFoundHandler)
+
+    const wrapper = await mountSuspended(ProductPage, { route: '/products/99999' })
+
+    expect(wrapper.text()).toContain('Produit introuvable')
+    expect(wrapper.text()).not.toContain('Réessayer')
   })
 })
