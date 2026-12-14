@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { Product } from '~/types/dummyjson'
 import { useCompareStore } from '~/stores/compare'
 import {
@@ -30,7 +30,28 @@ if (rawParam.value !== canonical.value) {
   )
 }
 
-const { products, pending, error, refresh } = useCompareProducts(() => ids.value)
+const { products, notFound, pending, error, refresh, ready } = useCompareProducts(
+  () => ids.value
+)
+
+// Ids that do not exist (DummyJSON 404) are dropped from the URL too, with the
+// same replace redirect. Awaiting the first load lets the server answer with
+// the redirect directly; the watcher covers later changes on the client.
+async function dropUnknownIds(missing: number[]): Promise<void> {
+  if (missing.length === 0) return
+  const kept = compareIdsToParam(ids.value.filter((id) => !missing.includes(id)))
+  if (kept === canonical.value) return
+  await navigateTo(
+    { path: '/comparer', query: kept ? { ids: kept } : {} },
+    { replace: true }
+  )
+}
+
+await ready
+await dropUnknownIds(notFound.value)
+watch(notFound, (missing) => {
+  void dropUnknownIds(missing)
+})
 
 const loaded = computed<Product[]>(() => products.value ?? [])
 const someFailed = computed(
@@ -124,7 +145,9 @@ const rows: CompareRow[] = [
     key: 'weight',
     label: 'Poids',
     kind: 'text',
-    display: (p) => `${p.weight}`,
+    // DummyJSON does not document the unit; values (1–10 for most items)
+    // read as kilograms, consistent with dimensions shown in centimetres.
+    display: (p) => `${p.weight} kg`,
     compare: (p) => p.weight
   },
   {
