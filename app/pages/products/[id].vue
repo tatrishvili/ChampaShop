@@ -9,6 +9,11 @@
       <p>Chargement du produit…</p>
     </div>
 
+    <div v-else-if="isNotFound" class="pdp__state" role="alert">
+      <p class="pdp__state-title">Produit introuvable.</p>
+      <NuxtLink to="/products" class="btn">Parcourir le catalogue</NuxtLink>
+    </div>
+
     <div v-else-if="error" class="pdp__state" role="alert">
       <p class="pdp__state-title">Impossible de charger ce produit.</p>
       <button type="button" class="btn" @click="refresh()">Réessayer</button>
@@ -97,6 +102,14 @@ const { data: product, pending, error, refresh } = await useAsyncData<Product>(
     }
   }
 )
+
+// An unknown product is a real 404, not a 200 page with an error message:
+// the server sets the HTTP status so crawlers and the network tab see it.
+const isNotFound = computed<boolean>(() => error.value?.statusCode === 404)
+if (import.meta.server && isNotFound.value) {
+  const event = useRequestEvent()
+  if (event) setResponseStatus(event, 404, 'Product not found')
+}
 
 // Track the visit only for an existing product: on 404 / fetch error the
 // handler throws, `product` stays null and nothing is recorded. `immediate`

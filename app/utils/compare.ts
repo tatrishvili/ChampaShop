@@ -74,6 +74,33 @@ export function parseCompareIds(raw: unknown, max = MAX_COMPARE): number[] {
   return []
 }
 
+/**
+ * Add or remove `id` from a comparator selection.
+ *
+ * - `id` already selected → removed (order of the others kept).
+ * - `id` not selected and the list is full → nothing changes, `rejected: true`
+ *   (the caller announces "Comparateur plein…").
+ * - otherwise → appended at the end.
+ *
+ * The input list is cleaned first (duplicates, invalid ids, over `max`), and
+ * an invalid `id` leaves the cleaned list unchanged. Never mutates `ids`.
+ */
+export function toggleCompare(
+  ids: number[],
+  id: number,
+  max = MAX_COMPARE
+): { ids: number[]; rejected: boolean } {
+  const current = normalizeIds(ids, max)
+
+  if (!Number.isInteger(id) || id <= 0) return { ids: current, rejected: false }
+  if (current.includes(id)) {
+    return { ids: current.filter((existing) => existing !== id), rejected: false }
+  }
+  if (current.length >= max) return { ids: current, rejected: true }
+
+  return { ids: [...current, id], rejected: false }
+}
+
 /** Canonical string form of a selection, matching the URL format (`3,17,42`). */
 export function compareIdsToParam(ids: number[]): string {
   return ids.join(',')
