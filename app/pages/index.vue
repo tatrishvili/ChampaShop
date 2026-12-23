@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import type { ProductsResponse } from '~/types/dummyjson'
+import type { ApiProductsResponse, Product } from '~/types/dummyjson'
+import { stripReviewerEmails } from '~/utils/reviews'
 import RecentlyViewedSection from '../components/recently-viewed/RecentlyViewedSection.vue'
 
 // On-brand, SSR-rendered data for the landing page: the beauty category feeds
 // both the hero visual and the "Coups de cœur" strip (one request, coherent
 // look). Failure is non-fatal — the sections simply render empty.
-const { data } = await useAsyncData('home-beauty', () =>
-  $fetch<ProductsResponse>('https://dummyjson.com/products/category/beauty'),
-)
+const { data } = await useAsyncData<Product[]>('home-beauty', async () => {
+  const res = await $fetch<ApiProductsResponse>('https://dummyjson.com/products/category/beauty')
+  return res.products.map(stripReviewerEmails)
+})
 
-const heroProduct = computed(() => data.value?.products?.[0] ?? null)
-const bestsellers = computed(() => data.value?.products?.slice(0, 4) ?? [])
+const heroProduct = computed(() => data.value?.[0] ?? null)
+const bestsellers = computed(() => data.value?.slice(0, 4) ?? [])
 
 // Curated entry points into the catalog (the catalog reads ?category=).
 const categories = [

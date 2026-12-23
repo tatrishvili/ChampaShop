@@ -1,4 +1,5 @@
-import type { ProductsResponse } from "~/types/dummyjson";
+import type { ApiProductsResponse, ProductsResponse } from "~/types/dummyjson";
+import { stripReviewerEmails } from "~/utils/reviews";
 
 export function useProducts() {
   const route = useRoute();
@@ -48,7 +49,7 @@ export function useProducts() {
           url = `https://dummyjson.com${endpoint}?${params}`;
         }
 
-        const res = await $fetch<ProductsResponse>(url);
+        const res = await $fetch<ApiProductsResponse>(url);
 
         let matches = res.products;
         if (search) {
@@ -67,7 +68,9 @@ export function useProducts() {
 
         const start = (page - 1) * PER_PAGE;
         return {
-          products: matches.slice(start, start + PER_PAGE),
+          products: matches
+            .slice(start, start + PER_PAGE)
+            .map(stripReviewerEmails),
           total: matches.length,
           skip: start,
           limit: PER_PAGE,
@@ -83,9 +86,13 @@ export function useProducts() {
         ? `/products/category/${category}`
         : "/products";
 
-      return await $fetch<ProductsResponse>(
+      const res = await $fetch<ApiProductsResponse>(
         `https://dummyjson.com${endpoint}?${params}`,
       );
+      return {
+        ...res,
+        products: res.products.map(stripReviewerEmails),
+      } satisfies ProductsResponse;
     },
     { watch: [() => route.query] },
   );

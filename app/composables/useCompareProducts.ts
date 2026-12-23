@@ -1,4 +1,5 @@
-import type { Product } from '~/types/dummyjson'
+import type { ApiProduct, Product } from '~/types/dummyjson'
+import { stripReviewerEmails } from '~/utils/reviews'
 
 export interface UseCompareProductsOptions {
   /**
@@ -36,14 +37,14 @@ export function useCompareProducts(
 
       const results = await Promise.allSettled(
         list.map((id) =>
-          $fetch<Product>(`https://dummyjson.com/products/${id}`, {
+          $fetch<ApiProduct>(`https://dummyjson.com/products/${id}`, {
             query: select ? { select } : undefined
           })
         )
       )
 
       return results.flatMap((result) =>
-        result.status === 'fulfilled' ? [result.value] : []
+        result.status === 'fulfilled' ? [stripReviewerEmails(result.value)] : []
       )
     }
   )
