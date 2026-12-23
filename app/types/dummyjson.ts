@@ -4,13 +4,25 @@ export interface ProductDimensions {
   depth: number
 }
 
-export interface ProductReview {
+/** A customer review as used by the app: no e-mail address (GDPR). */
+export interface Review {
   rating: number
   comment: string
+  /** ISO 8601 date. */
   date: string
   reviewerName: string
+}
+
+/** A review as DummyJSON returns it. Never store or render it as is. */
+export interface ApiReview extends Review {
   reviewerEmail: string
 }
+
+export type ReviewSort = 'date_desc' | 'date_asc' | 'note_desc' | 'note_asc'
+
+export type StarRating = 1 | 2 | 3 | 4 | 5
+
+export type RatingDistribution = Record<StarRating, { count: number; percent: number }>
 
 export interface ProductMeta {
   createdAt: string
@@ -36,7 +48,7 @@ export interface Product {
   warrantyInformation: string
   shippingInformation: string
   availabilityStatus: string
-  reviews: ProductReview[]
+  reviews: Review[]
   returnPolicy: string
   minimumOrderQuantity: number
   meta: ProductMeta
@@ -49,6 +61,16 @@ export interface ProductsResponse {
   total: number
   skip: number
   limit: number
+}
+
+/** Raw API product: its reviews still carry the reviewers' e-mails. */
+export interface ApiProduct extends Omit<Product, 'reviews'> {
+  reviews: ApiReview[]
+}
+
+/** Raw API list response, see `ApiProduct`. */
+export interface ApiProductsResponse extends Omit<ProductsResponse, 'products'> {
+  products: ApiProduct[]
 }
 
 export interface ProductsCategory {
