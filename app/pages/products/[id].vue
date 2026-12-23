@@ -62,6 +62,8 @@
       </div>
     </article>
 
+    <ReviewSection v-if="product" :reviews="product.reviews" />
+
     <RecentlyViewedSection v-if="product" :exclude-id="product.id" />
   </div>
 </template>
@@ -71,10 +73,12 @@ import ProductGallery from '../../components/product/ProductGallery.vue'
 import StockBadge from '../../components/product/StockBadge.vue'
 import AddToCart from '../../components/product/AddToCart.vue'
 import CompareButton from '../../components/compare/CompareButton.vue'
+import ReviewSection from '../../components/review/ReviewSection.vue'
 import RecentlyViewedSection from '../../components/recently-viewed/RecentlyViewedSection.vue'
 import { useRecentlyViewedStore } from '../../stores/recently-viewed'
-import type { CartProductSnapshot, Product } from '../../types/dummyjson'
+import type { ApiProduct, CartProductSnapshot, Product } from '../../types/dummyjson'
 import { eurosToCents, formatCents, discountBadge } from '../../utils/money'
+import { stripReviewerEmails } from '../../utils/reviews'
 
 const route = useRoute()
 const id = computed<string>(() => String(route.params.id))
@@ -83,7 +87,15 @@ const { data: product, pending, error, refresh } = await useAsyncData<Product>(
   () => `product-${id.value}`,
   async () => {
     try {
-      return await $fetch<Product>(`https://dummyjson.com/products/${id.value}`)
+      const raw = await $fetch<ApiProduct>(`https://dummyjson.com/products/${id.value}`)
+      // Demo only (`?avis_demo=1`): DummyJSON returns about 3 reviews per
+      // product. `import.meta.dev` removes this branch from production builds.
+      if (import.meta.dev && route.query.avis_demo === '1') {
+        raw.reviews = (await import('~~/tests/fixtures/reviews.json')).default
+      }
+      // Whatever this handler returns is serialized into the HTML payload, so
+      // the e-mails must be removed here and not only left out of the template.
+      return stripReviewerEmails(raw)
     } catch (err: unknown) {
       if (
         typeof err === 'object' &&
