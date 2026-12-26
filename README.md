@@ -7,7 +7,7 @@ Projet fil rouge en binôme, avec **Nuxt 4, Vue 3 et TypeScript strict**. Les do
 
 | Ressource | Lien |
 |---|---|
-| Site déployé (branche `main`) | _à compléter avant la release v1.0.0_ |
+| Site déployé (branche `main`) | https://champa-shop.vercel.app |
 | Rapports Lighthouse (accessibilité, mobile) | [docs/lighthouse/](docs/lighthouse/README.md) : 100 sur les 9 pages mesurées |
 | Notes de version | [CHANGELOG.md](CHANGELOG.md) et [Releases](https://github.com/tatrishvili/ChampaShop/releases) |
 | Usage de l'IA | [Ana](docs/ai-usage/ana.md), [Naomi](docs/ai-usage/naomi.md) |
@@ -135,6 +135,10 @@ Principe suivi partout : **les règles sont dans `utils/`, l'état dans `stores/
 
 - **build-and-test** : lint, typecheck, tests Vitest avec couverture, build ;
 - **e2e** : Playwright sur le build de production. Il suit le parcours invité → connexion → fusion du panier → commande, avec les coordonnées remplies au clavier, et vérifie les messages d'erreur.
+
+## Déploiement
+
+Le site est hébergé sur [Vercel](https://vercel.com), relié au dépôt GitHub. Chaque merge dans `main` (release ou hotfix) met la production à jour. Vercel reconnaît Nuxt : aucune configuration ni variable d'environnement n'est nécessaire.
 
 ## Méthode de travail : GitFlow
 
