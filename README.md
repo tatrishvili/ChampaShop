@@ -9,6 +9,7 @@ Projet fil rouge en binôme, avec **Nuxt 4, Vue 3 et TypeScript strict**. Les do
 |---|---|
 | Site déployé (branche `main`) | https://champa-shop.vercel.app |
 | Rapports Lighthouse (accessibilité, mobile) | [docs/lighthouse/](docs/lighthouse/README.md) : 100 sur les 9 pages mesurées |
+| Compte rendu d'accessibilité (clavier, lecteur d'écran) | [docs/accessibilite.md](docs/accessibilite.md) |
 | Notes de version | [CHANGELOG.md](CHANGELOG.md) et [Releases](https://github.com/tatrishvili/ChampaShop/releases) |
 | Usage de l'IA | [Ana](docs/ai-usage/ana.md), [Naomi](docs/ai-usage/naomi.md) |
 
