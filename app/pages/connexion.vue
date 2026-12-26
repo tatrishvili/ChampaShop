@@ -227,8 +227,9 @@ useSeoMeta({
   padding: 2.5rem;
   color: #fff;
   background:
-    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.3), transparent 45%),
-    linear-gradient(150deg, var(--rose-400), var(--rose-600));
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.12), transparent 45%),
+    /* Dark roses: the white text stays above 4.5:1 on the whole panel. */
+    linear-gradient(150deg, var(--rose-700), var(--rose-800));
 }
 .auth__aside-content {
   max-width: 30ch;

@@ -355,8 +355,9 @@ useSeoMeta({
   padding: clamp(1.75rem, 1rem + 3vw, 3rem);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.35), transparent 45%),
-    linear-gradient(120deg, var(--rose-500), var(--rose-600));
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.12), transparent 45%),
+    /* Dark roses: the white text stays above 4.5:1 on the whole banner. */
+    linear-gradient(120deg, var(--rose-700), var(--rose-800));
   color: #fff;
 }
 .promo-banner__content {
