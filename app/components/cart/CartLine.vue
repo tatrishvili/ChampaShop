@@ -13,24 +13,24 @@
     </div>
 
     <div class="cart-line__info">
-      <p class="cart-line__title">{{ item.snapshot?.title ?? `Produit #${item.productId}` }}</p>
+      <p class="cart-line__title">{{ name }}</p>
       <p v-if="item.snapshot" class="cart-line__price">
         {{ formatCents(eurosToCents(item.snapshot.price)) }} <span class="cart-line__unit">/ unité</span>
       </p>
       <p v-else class="cart-line__price muted">Chargement du prix…</p>
 
       <button type="button" class="cart-line__remove" @click="cart.remove(item.productId)">
-        Supprimer
+        Supprimer<span class="sr-only"> {{ name }}</span>
       </button>
     </div>
 
     <div class="cart-line__qty">
-      <label class="sr-only" :for="`qty-${item.productId}`">Quantité</label>
+      <label class="sr-only" :for="`qty-${item.productId}`">Quantité de {{ name }}</label>
       <div class="stepper">
         <button
           type="button"
           class="stepper__btn"
-          :aria-label="`Diminuer la quantité du produit ${item.productId}`"
+          :aria-label="`Diminuer la quantité de ${name}`"
           @click="decrease"
         >−</button>
         <input
@@ -45,7 +45,7 @@
         <button
           type="button"
           class="stepper__btn"
-          :aria-label="`Augmenter la quantité du produit ${item.productId}`"
+          :aria-label="`Augmenter la quantité de ${name}`"
           @click="increase"
         >+</button>
       </div>
@@ -63,6 +63,8 @@ const props = defineProps<{
 }>()
 
 const cart = useCartStore()
+
+const name = computed<string>(() => props.item.snapshot?.title ?? `Produit n° ${props.item.productId}`)
 
 function decrease(): void {
   cart.setQty(props.item.productId, props.item.qty - 1)
