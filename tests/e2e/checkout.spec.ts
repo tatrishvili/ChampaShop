@@ -164,6 +164,36 @@ test('invalid credentials: the error is announced and the user stays on the page
   await expect(page).toHaveURL(/\/connexion/)
 })
 
+test('the focus is never lost: removed line, step 2, failed sign-in', async ({ page }) => {
+  await addFromCatalogue(page, PRODUCT_A, 1)
+  await addFromCatalogue(page, PRODUCT_B, 1)
+  await page.getByRole('banner').getByRole('link', { name: /^Panier/ }).press('Enter')
+  const cartHeading = page.getByRole('heading', { level: 1, name: 'Mon panier' })
+  await expect(cartHeading).toBeVisible()
+
+  // The quantity field shows its focus.
+  const quantity = page.getByRole('spinbutton', { name: `Quantité de ${PRODUCT_B}`, exact: true })
+  await quantity.focus()
+  await expect(quantity).toHaveCSS('outline-style', 'solid')
+
+  // Removing a line: announced, and the focus goes to the heading.
+  await page.getByRole('button', { name: `Supprimer ${PRODUCT_A}` }).press('Enter')
+  await expect(
+    page.getByRole('status').filter({ hasText: `« ${PRODUCT_A} » retiré du panier.` })
+  ).toBeAttached()
+  await expect(cartHeading).toBeFocused()
+
+  // Step 2, reached by a link: the focus goes to its heading, like every step.
+  await page.getByRole('link', { name: 'Passer commande' }).press('Enter')
+  await expect(page.getByRole('heading', { level: 1, name: 'Connexion' })).toBeFocused()
+
+  // A failed sign-in keeps the focus on the button and marks the fields.
+  await signIn(page, 'mauvais-mot-de-passe')
+  await expect(page.getByLabel('Identifiant')).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByLabel('Mot de passe')).toHaveAccessibleDescription(/incorrect/)
+  await expect(page.getByRole('button', { name: 'Se connecter' })).toBeFocused()
+})
+
 test('invalid shipping details: focused error summary linked to the fields', async ({ page }) => {
   await mockAccountCart(page, [])
   await addFromCatalogue(page, PRODUCT_A, 1)
