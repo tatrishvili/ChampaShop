@@ -20,7 +20,8 @@
     >
       {{ product.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier' }}
     </button>
-    <p v-if="added" class="add-to-cart__status" role="status">✓ Ajouté au panier.</p>
+    <!-- Always rendered, so that the message is announced when it appears. -->
+    <p :class="added ? 'add-to-cart__status' : 'sr-only'" role="status">{{ added }}</p>
   </div>
 </template>
 
@@ -35,11 +36,13 @@ const props = defineProps<{
 
 const cart = useCartStore()
 const qty = ref<number>(1)
-const added = ref<boolean>(false)
+/** Includes the quantity, so that adding again is announced too. */
+const added = ref<string>('')
 
 function addToCart(): void {
   cart.add(props.product, qty.value)
-  added.value = true
+  const line = cart.items.find((item) => item.productId === props.product.id)
+  added.value = `✓ Ajouté au panier (quantité : ${line?.qty ?? qty.value}).`
 }
 </script>
 
