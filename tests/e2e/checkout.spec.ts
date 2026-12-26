@@ -98,9 +98,13 @@ test('guest → sign-in → cart merge → order, keyboard only in the form', as
   await expect(
     page.getByRole('status').filter({ hasText: '2 articles de votre compte ont été ajoutés à votre panier.' })
   ).toBeVisible()
-  await expect(page.getByLabel(`Quantité de ${PRODUCT_A}`)).toHaveValue('3')
-  await expect(page.getByLabel(`Quantité de ${PRODUCT_B}`)).toHaveValue('1')
-  await expect(page.getByLabel(`Quantité de ${PRODUCT_C}`)).toHaveValue('1')
+  // By role + exact name: the − / + buttons ("Diminuer la quantité de …")
+  // also contain the label text.
+  const quantityOf = (name: string) =>
+    page.getByRole('spinbutton', { name: `Quantité de ${name}`, exact: true })
+  await expect(quantityOf(PRODUCT_A)).toHaveValue('3')
+  await expect(quantityOf(PRODUCT_B)).toHaveValue('1')
+  await expect(quantityOf(PRODUCT_C)).toHaveValue('1')
   await expect(
     page.getByRole('navigation', { name: 'Étapes de la commande' }).locator('[aria-current="step"]')
   ).toContainText('Panier')
