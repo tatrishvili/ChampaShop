@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import CheckoutSteps from '~/components/checkout/CheckoutSteps.vue'
 import { useAuthStore, DEMO_CREDENTIALS } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
@@ -15,6 +15,7 @@ const password = ref<string>(DEMO_CREDENTIALS.password)
 const remember = ref<boolean>(true)
 const pending = ref<boolean>(false)
 const error = ref<string>('')
+const heading = ref<HTMLHeadingElement | null>(null)
 
 function fillDemo(): void {
   username.value = DEMO_CREDENTIALS.username
@@ -38,6 +39,14 @@ const redirectTarget = computed<string>(() => safeRedirect(route.query.redirect)
 // Coming from the checkout (/connexion?redirect=/commande): this page is step 2
 // of the funnel, so it shows the step indicator and the step title.
 const inCheckout = computed<boolean>(() => redirectTarget.value.startsWith('/commande'))
+
+// Like the other steps (see useCheckoutStep): the focus moves to the <h1>, but
+// not on the first load of the site. Read in setup, before any await.
+const nuxtApp = useNuxtApp()
+const arrivedByNavigation = import.meta.client && !nuxtApp.isHydrating
+onMounted(() => {
+  if (inCheckout.value && arrivedByNavigation) heading.value?.focus()
+})
 
 // Already signed in and sent here by a guard: go straight back.
 if (auth.isAuthenticated && route.query.redirect !== undefined) {
@@ -127,7 +136,7 @@ useSeoMeta({
       <!-- Form -->
       <div v-else class="auth__panel">
         <header class="auth__header">
-          <h1 class="auth__title">Connexion</h1>
+          <h1 ref="heading" class="auth__title" tabindex="-1">Connexion</h1>
           <p class="auth__subtitle muted">
             Ravis de vous revoir. Entrez vos identifiants pour continuer.
           </p>
@@ -146,7 +155,7 @@ useSeoMeta({
 
         <form class="auth__form" novalidate @submit.prevent="onSubmit">
           <div class="field">
-            <label class="field__label" for="username">Identifiant</label>
+            <label class="field__label" for="username">Identifiant <span class="field__required">(obligatoire)</span></label>
             <input
               id="username"
               v-model="username"
@@ -156,11 +165,13 @@ useSeoMeta({
               autocomplete="username"
               placeholder="emilys"
               required
+              :aria-invalid="error ? 'true' : undefined"
+              :aria-describedby="error ? 'login-error' : undefined"
             >
           </div>
 
           <div class="field">
-            <label class="field__label" for="password">Mot de passe</label>
+            <label class="field__label" for="password">Mot de passe <span class="field__required">(obligatoire)</span></label>
             <input
               id="password"
               v-model="password"
@@ -170,6 +181,8 @@ useSeoMeta({
               autocomplete="current-password"
               placeholder="••••••••"
               required
+              :aria-invalid="error ? 'true' : undefined"
+              :aria-describedby="error ? 'login-error' : undefined"
             >
           </div>
 
@@ -182,11 +195,12 @@ useSeoMeta({
           </div>
 
           <!-- Always rendered, so that the error is announced when it appears. -->
-          <p class="auth__error" :class="{ 'auth__error--visible': error }" role="alert">
+          <p id="login-error" class="auth__error" :class="{ 'auth__error--visible': error }" role="alert">
             {{ error }}
           </p>
 
-          <button type="submit" class="btn btn--block" :disabled="pending">
+          <!-- aria-disabled, not disabled: a disabled button loses the focus. -->
+          <button type="submit" class="btn btn--block" :aria-disabled="pending">
             <span v-if="pending" class="auth__spinner" aria-hidden="true" />
             {{ pending ? 'Connexion…' : 'Se connecter' }}
           </button>
@@ -325,6 +339,10 @@ useSeoMeta({
 .field__label {
   font-weight: 600;
   font-size: 0.9rem;
+}
+.field__required {
+  font-weight: 400;
+  color: var(--color-text-muted);
 }
 .field__input {
   width: 100%;
