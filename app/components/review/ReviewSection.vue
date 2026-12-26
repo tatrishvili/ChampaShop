@@ -2,12 +2,16 @@
   <section class="reviews" aria-labelledby="reviews-title">
     <h2 id="reviews-title" class="reviews__title">Avis clients</h2>
 
-    <p v-if="average === null" class="reviews__empty">Aucun avis pour ce produit.</p>
+    <p v-if="reviews.length === 0" class="reviews__empty">Aucun avis pour ce produit.</p>
 
     <div v-else class="reviews__layout">
       <div class="reviews__summary">
         <p class="reviews__average">
-          <strong class="reviews__score">{{ formatAverageRating(average) }}</strong> / 5
+          <!-- null only if every rating is invalid: no average to show. -->
+          <strong class="reviews__score">{{
+            average === null ? '–' : formatAverageRating(average)
+          }}</strong>
+          / 5
           <span class="reviews__count">{{ reviews.length }} avis</span>
         </p>
         <ReviewHistogram :distribution="distribution" :selected="ratings" @toggle="toggle" />

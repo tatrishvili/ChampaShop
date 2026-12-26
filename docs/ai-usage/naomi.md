@@ -40,3 +40,4 @@ Notation : **Date** · **Claude** (modèle) · **Ce que j'ai demandé** · **Ce 
 | 2026-12-16 | Claude | Enregistrer en mémoire : me rappeler les vérifications à chaque reprise. | Consigne et liste des vérifications F8 enregistrées dans la mémoire de Claude. Aucun code modifié. |
 | 2026-12-23 | Claude | « On en était où ? » | Rappel de l'état de F8 et des vérifications restantes. Aucun code modifié. |
 | 2026-12-23 | Claude | Enlever « pas encore relu par Naomi », donner les commandes git, vérifier chaque point F8 des consignes et la liste des tests manuels. | Mention retirée du journal. Vérifié : 75 tests, typecheck OK, lint 0 erreur (1 avertissement hors F8, dans `ProductCard.vue`). Tous les points F8 sont couverts. Seul point non vérifiable : le thème sombre, que le site n'a pas. Aucune action git. |
+| 2026-12-23 | Claude | Rédiger le texte de la PR F8 en anglais. | Texte proposé selon le template de PR. Aucune action git. |

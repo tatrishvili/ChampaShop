@@ -141,6 +141,11 @@ describe('formatting', () => {
     expect(formatAverageRating(computeAverageRating([review(5), review(4), review(4)]) ?? 0)).toBe('4,3')
     expect(computeAverageRating([])).toBeNull()
   })
+
+  it('ignores invalid ratings in the average, like the histogram', () => {
+    expect(computeAverageRating([review(5), review(3), review(0), review(7), review(3.5)])).toBe(4)
+    expect(computeAverageRating([review(0), review(9)])).toBeNull()
+  })
 })
 
 describe('stripReviewerEmails', () => {

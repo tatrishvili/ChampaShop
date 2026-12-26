@@ -94,10 +94,15 @@ export function computeRatingDistribution(reviews: Review[]): RatingDistribution
   return distribution
 }
 
-/** Mean rating, or `null` when there is no review. */
+/**
+ * Mean rating, or `null` when there is no valid rating. Like the histogram,
+ * it ignores ratings that are not integers from 1 to 5: otherwise a single
+ * rating of 0 or 7 would make the average and the histogram disagree.
+ */
 export function computeAverageRating(reviews: Review[]): number | null {
-  if (reviews.length === 0) return null
-  return reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
+  const ratings = reviews.map(({ rating }) => rating).filter(isStarRating)
+  if (ratings.length === 0) return null
+  return ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
 }
 
 /** Timestamp of a review; an invalid date counts as the oldest. */
