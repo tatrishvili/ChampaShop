@@ -13,9 +13,10 @@
   --rose-200: #fbd4e0;
   --rose-300: #f6aec6;
   --rose-400: #ef7fa5;
-  --rose-500: #e85d8a; /* primary */
-  --rose-600: #d6457a; /* primary hover */
-  --rose-700: #b5335f;
+  --rose-500: #e85d8a;
+  --rose-600: #d6457a;
+  --rose-700: #b5335f; /* primary */
+  --rose-800: #96264c; /* primary hover, strong text */
 
   /* Neutrals */
   --ink-900: #241a1f;
@@ -29,17 +30,21 @@
   --color-bg: #ffffff;
   --color-bg-soft: var(--rose-50);
   --color-surface: #ffffff;
-  --color-primary: var(--rose-500);
-  --color-primary-strong: var(--rose-600);
+  /* Contrast (WCAG AA, 4.5:1 for text): white on #b5335f is 5.8:1, #b5335f on
+     white 5.8:1 and on rose-100 5.0:1; #96264c is 7.8:1 on white. The lighter
+     roses (500, 600) fail as text or under white text: decoration only. */
+  --color-primary: var(--rose-700);
+  --color-primary-strong: var(--rose-800);
   --color-primary-soft: var(--rose-100);
   --color-text: var(--ink-900);
   --color-text-muted: var(--ink-500);
   --color-border: var(--ink-200);
   --color-border-soft: #f3e9ed;
   --color-star: #f6b73c;
-  --color-success: #2e9e6b;
+  /* #1f7a50: 4.7:1 on success-soft, 5.3:1 under white text. */
+  --color-success: #1f7a50;
   --color-success-soft: #e3f5ec;
-  --color-danger: var(--rose-600);
+  --color-danger: var(--rose-700);
   /* Form errors (F9): #b3261e on white is 6.5:1, readable as small text. */
   --color-error: #b3261e;
   --color-error-soft: #fdecea;
