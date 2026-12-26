@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import CheckoutSteps from '~/components/checkout/CheckoutSteps.vue'
 import { useAuthStore, DEMO_CREDENTIALS } from '~/stores/auth'
+import { useCartStore } from '~/stores/cart'
+import { getCheckoutStep, stepDocumentTitle } from '~/utils/checkout'
 
 const auth = useAuthStore()
+const cart = useCartStore()
 const route = useRoute()
 
 // Prefilled with the dummyjson demo account so sign-in works out of the box.
@@ -29,29 +33,61 @@ function safeRedirect(value: unknown): string {
   return '/account'
 }
 
+const redirectTarget = computed<string>(() => safeRedirect(route.query.redirect))
+
+// Coming from the checkout (/connexion?redirect=/commande): this page is step 2
+// of the funnel, so it shows the step indicator and the step title.
+const inCheckout = computed<boolean>(() => redirectTarget.value.startsWith('/commande'))
+
+// Already signed in and sent here by a guard: go straight back.
+if (auth.isAuthenticated && route.query.redirect !== undefined) {
+  await navigateTo(redirectTarget.value, { replace: true })
+}
+
 async function onSubmit(): Promise<void> {
   if (pending.value) return
   pending.value = true
   error.value = ''
   try {
     await auth.login(username.value, password.value)
-    await navigateTo(safeRedirect(route.query.redirect))
   } catch {
     error.value =
       'Identifiant ou mot de passe incorrect. Essayez le compte de démo.'
-  } finally {
     pending.value = false
+    return
   }
+
+  // F9: merge the guest cart with the account cart. A failure must not block
+  // the sign-in: the guest cart is kept and the user is told.
+  if (auth.user) {
+    try {
+      await cart.mergeWithAccount(auth.user.id)
+    } catch {
+      cart.setMergeMessage(
+        'Le panier de votre compte n’a pas pu être récupéré : votre panier actuel est conservé.'
+      )
+    }
+  }
+
+  pending.value = false
+  await navigateTo(redirectTarget.value)
 }
 
 useSeoMeta({
-  title: 'Connexion — ChampaShop',
+  title: computed<string>(() =>
+    inCheckout.value
+      ? stepDocumentTitle(getCheckoutStep('connexion'))
+      : 'Connexion — ChampaShop'
+  ),
   description: 'Connectez-vous à votre compte ChampaShop.'
 })
 </script>
 
 <template>
   <div class="auth">
+    <div v-if="inCheckout" class="container auth__steps">
+      <CheckoutSteps :current="2" />
+    </div>
     <div class="container auth__inner">
       <!-- Brand / decorative panel -->
       <aside class="auth__aside" aria-hidden="true">
@@ -145,7 +181,10 @@ useSeoMeta({
             <a href="#" class="auth__forgot">Mot de passe oublié ?</a>
           </div>
 
-          <p v-if="error" class="auth__error" role="alert">{{ error }}</p>
+          <!-- Always rendered, so that the error is announced when it appears. -->
+          <p class="auth__error" :class="{ 'auth__error--visible': error }" role="alert">
+            {{ error }}
+          </p>
 
           <button type="submit" class="btn btn--block" :disabled="pending">
             <span v-if="pending" class="auth__spinner" aria-hidden="true" />
@@ -316,12 +355,18 @@ useSeoMeta({
 
 .auth__error {
   margin: 0;
+}
+.auth__error--visible {
   padding: 0.7rem 0.9rem;
   border-radius: var(--radius-sm);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-strong);
+  background: var(--color-error-soft);
+  color: var(--color-error);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.auth__steps {
+  max-width: 940px;
 }
 
 .auth__spinner {
