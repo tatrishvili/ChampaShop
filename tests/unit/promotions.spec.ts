@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeCart, type CartLine } from '../../app/utils/promotions'
+import { formatCents } from '../../app/utils/money'
 
 /**
  * These 8 scenarios reproduce exactly the table from the spec PDF.
@@ -16,7 +17,7 @@ describe('computeCart — acceptance scenarios from the spec', () => {
 
     expect(result.grossCents).toBe(2997)
     expect(result.discounts).toEqual([
-      { id: 'BEAUTY_3', label: 'Beauty discount (-10%)', amountCents: 300 }
+      { id: 'BEAUTY_3', label: 'Remise beauté (-10 %)', amountCents: 300 }
     ])
     expect(result.shippingCents).toBe(490)
     expect(result.totalCents).toBe(3187)
@@ -31,13 +32,15 @@ describe('computeCart — acceptance scenarios from the spec', () => {
 
     expect(result.grossCents).toBe(5997)
     expect(result.discounts).toEqual([
-      { id: 'BEAUTY_3', label: 'Beauty discount (-10%)', amountCents: 600 },
+      { id: 'BEAUTY_3', label: 'Remise beauté (-10 %)', amountCents: 600 },
       { id: 'TROYES10', label: 'Code TROYES10', amountCents: 899 }
     ])
     expect(result.shippingCents).toBe(490)
     expect(result.totalCents).toBe(4988)
     // The code was indeed reduced because of the 25% cap
-    expect(result.messages.some((m) => m.includes('cap'))).toBe(true)
+    expect(result.messages).toEqual([
+      `Le code promo a été réduit de ${formatCents(101)} pour respecter le plafond de remise de 25 %.`
+    ])
   })
 
   it('Scenario 3: 1 × beauty (€39) + 1 × groceries (€15), TROYES10', () => {
@@ -97,9 +100,11 @@ describe('computeCart — acceptance scenarios from the spec', () => {
 
     expect(result.grossCents).toBe(5000)
     expect(result.discounts).toEqual([
-      { id: 'BEAUTY_3', label: 'Beauty discount (-10%)', amountCents: 500 }
+      { id: 'BEAUTY_3', label: 'Remise beauté (-10 %)', amountCents: 500 }
     ])
-    expect(result.messages.some((m) => m.includes('rejected'))).toBe(true)
+    expect(result.messages).toEqual([
+      `Code TROYES10 refusé : le sous-total après remise doit dépasser ${formatCents(5000)} (actuel : ${formatCents(4500)}).`
+    ])
     expect(result.shippingCents).toBe(490)
     expect(result.totalCents).toBe(4990)
   })
@@ -150,7 +155,7 @@ describe('computeCart — edge cases', () => {
     const result = computeCart(lines, 'FAKECODE')
 
     expect(result.discounts).toEqual([])
-    expect(result.messages.some((m) => m.includes('Unknown'))).toBe(true)
+    expect(result.messages).toEqual(['Code promo « FAKECODE » inconnu.'])
   })
 
   it('a line with quantity 0 does not contribute to the total', () => {
@@ -173,5 +178,44 @@ describe('computeCart — edge cases', () => {
 
     expect(result.discounts).toEqual([])
     expect(result.messages).toEqual([])
+  })
+})
+
+// Regression test for #31: the cart showed English labels and messages, with
+// amounts formatted the English way (« €9.99 ») instead of « 9,99 € ».
+describe('computeCart — French labels and amounts (#31)', () => {
+  const mascara: CartLine = { productId: 1, category: 'beauty', unitPriceCents: 999, quantity: 1 }
+
+  it('labels the beauty discount in French', () => {
+    const result = computeCart([{ ...mascara, quantity: 3 }])
+
+    expect(result.discounts.map((d) => d.label)).toEqual(['Remise beauté (-10 %)'])
+  })
+
+  it('rejects TROYES10 on a small cart in French, with French-formatted amounts', () => {
+    const [message] = computeCart([mascara], 'TROYES10').messages
+
+    expect(message).toBe(
+      `Code TROYES10 refusé : le sous-total après remise doit dépasser ${formatCents(5000)} (actuel : ${formatCents(999)}).`
+    )
+    expect(message).toContain('9,99')
+    expect(message).not.toMatch(/€\s?\d/)
+  })
+
+  it('reports an unknown code in French', () => {
+    expect(computeCart([mascara], ' ABC ').messages).toEqual(['Code promo « ABC » inconnu.'])
+  })
+
+  it('never produces an English message', () => {
+    const messages = [
+      ...computeCart([mascara], 'TROYES10').messages,
+      ...computeCart([mascara], 'ABC').messages,
+      ...computeCart([{ ...mascara, unitPriceCents: 1999, quantity: 3 }], 'TROYES10').messages
+    ]
+
+    expect(messages).toHaveLength(3)
+    for (const message of messages) {
+      expect(message).not.toMatch(/rejected|unknown|discount|subtotal|reduced/i)
+    }
   })
 })

@@ -11,7 +11,13 @@
  *      (the promo code is the one reduced if the cap is exceeded)
  *   4. Shipping: €4.90, free if the amount after discounts is >= €80.00,
  *      unless the cart contains a "furniture" product
+ *
+ * Labels and messages are shown as is in the cart, so they are written in
+ * French and every amount goes through `formatCents` (« 9,99 € »), like the
+ * rest of the summary (#31).
  */
+
+import { formatCents } from './money'
 
 export interface CartLine {
   productId: number
@@ -54,10 +60,6 @@ function roundHalfUp(value: number): number {
   return Math.round(value)
 }
 
-function centsToEuros(cents: number): string {
-  return (cents / 100).toFixed(2)
-}
-
 export function computeCart(lines: CartLine[], promoCode?: string): CartSummary {
   const messages: string[] = []
   const discounts: AppliedDiscount[] = []
@@ -81,7 +83,7 @@ export function computeCart(lines: CartLine[], promoCode?: string): CartSummary 
     if (beautyDiscountCents > 0) {
       discounts.push({
         id: 'BEAUTY_3',
-        label: 'Beauty discount (-10%)',
+        label: 'Remise beauté (-10 %)',
         amountCents: beautyDiscountCents
       })
     }
@@ -99,12 +101,12 @@ export function computeCart(lines: CartLine[], promoCode?: string): CartSummary 
         troyes10DiscountCents = TROYES10_DISCOUNT_CENTS
       } else {
         messages.push(
-          `Code ${TROYES10_CODE} rejected: the subtotal after discount must exceed €50.00 ` +
-            `(current: €${centsToEuros(subtotalAfterBeautyCents)}).`
+          `Code ${TROYES10_CODE} refusé : le sous-total après remise doit dépasser ` +
+            `${formatCents(TROYES10_MIN_SUBTOTAL_CENTS)} (actuel : ${formatCents(subtotalAfterBeautyCents)}).`
         )
       }
     } else if (normalizedCode.length > 0) {
-      messages.push(`Unknown promo code "${promoCode.trim()}".`)
+      messages.push(`Code promo « ${promoCode.trim()} » inconnu.`)
     }
   }
 
@@ -118,8 +120,8 @@ export function computeCart(lines: CartLine[], promoCode?: string): CartSummary 
 
     if (troyes10DiscountCents > 0) {
       messages.push(
-        `The promo code was reduced by €${centsToEuros(excessCents)} to respect ` +
-          'the 25% discount cap.'
+        `Le code promo a été réduit de ${formatCents(excessCents)} pour respecter ` +
+          'le plafond de remise de 25 %.'
       )
     }
 
