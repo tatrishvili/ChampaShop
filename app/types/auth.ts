@@ -22,3 +22,18 @@ export interface RefreshResponse {
   accessToken: string
   refreshToken: string
 }
+
+/**
+ * Contact fields of GET /auth/me used to prefill the checkout. The endpoint
+ * returns the whole user record: only these fields are kept.
+ */
+export interface AuthContact {
+  firstName: string
+  lastName: string
+  phone: string
+  address: {
+    address: string
+    city: string
+    postalCode: string
+  }
+}

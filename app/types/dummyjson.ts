@@ -94,3 +94,43 @@ export type RecentlyViewedProduct = Pick<
   Product,
   'id' | 'title' | 'price' | 'thumbnail' | 'rating' | 'stock' | 'discountPercentage'
 >
+
+/** One line of a DummyJSON cart (`GET /carts/user/{id}`, `POST /carts/add`). */
+export interface ApiCartProduct {
+  id: number
+  title: string
+  price: number
+  quantity: number
+  total: number
+  discountPercentage: number
+  discountedTotal: number
+  thumbnail: string
+}
+
+/**
+ * A DummyJSON cart. It carries no category and no stock: the cart store fetches
+ * them separately so that the promotions engine and the stock cap stay right.
+ */
+export interface ApiCart {
+  id: number
+  products: ApiCartProduct[]
+  total: number
+  discountedTotal: number
+  userId: number
+  totalProducts: number
+  totalQuantity: number
+}
+
+/** `GET /carts/user/{id}`. */
+export interface UserCartsResponse {
+  carts: ApiCart[]
+  total: number
+  skip: number
+  limit: number
+}
+
+/** Body of `POST /carts/add`. */
+export interface CartsAddBody {
+  userId: number
+  products: { id: number; quantity: number }[]
+}

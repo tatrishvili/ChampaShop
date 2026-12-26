@@ -30,10 +30,10 @@ export default defineConfig({
       enabled: true,
       provider: 'v8',
       reporter: ['text', 'html'],
-      include: ['app/utils/promotions.ts'],
+      include: ['app/utils/**/*.ts'],
+      // Week 3: the CI fails below 90 % on the promotions engine.
       thresholds: {
-        lines: 90,
-        branches: 90
+        'app/utils/promotions.ts': { lines: 90, branches: 90, functions: 90 }
       }
     },
   },

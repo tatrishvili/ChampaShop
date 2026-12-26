@@ -40,6 +40,11 @@
   --color-success: #2e9e6b;
   --color-success-soft: #e3f5ec;
   --color-danger: var(--rose-600);
+  /* Form errors (F9): #b3261e on white is 6.5:1, readable as small text. */
+  --color-error: #b3261e;
+  --color-error-soft: #fdecea;
+  /* Input borders: #9a8f94 on white is above the 3:1 needed for UI parts. */
+  --color-border-strong: var(--ink-400);
 
   /* Radii */
   --radius-sm: 10px;
