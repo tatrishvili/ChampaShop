@@ -48,18 +48,18 @@ Les corrections 2, 3, 4, 5, 7 et 10 (lien du panier) sont vérifiées par un tes
 
 ## Test au lecteur d'écran
 
-Test réalisé par Ana avec NVDA, dans Chrome sous Windows, le 27/12/2026, sur la préversion de la PR #47. Les textes viennent de la « Visionneuse de parole » de NVDA. Version de NVDA : _à compléter_.
+Test réalisé par Ana avec NVDA, dans Chrome sous Windows, le 27/12/2026, sur la préversion de la PR #47. Les textes viennent de la « Visionneuse de parole » de NVDA. NVDA a été téléchargé le jour même sur nvaccess.org.
 
 | Action | Entendu | Résultat |
 |---|---|---|
 | Ajouter un produit | « ✓ Ajouté au panier (quantité : 1). », puis la nouvelle quantité à chaque ajout | OK |
-| Lien du panier | « Panier27articles », en un seul mot | Corrigé (n° 10) |
-| Supprimer une ligne | _à compléter_ | _à compléter_ |
+| Lien du panier | Avant : « Panier27articles », en un seul mot. Après correction : « Panier 1 article » | Corrigé (n° 10) |
+| Retirer un article (bouton − jusqu'à 0) | « « Eyeshadow Palette with Mirror » retiré du panier. », puis « Mon panier, titre niveau 1 » | OK |
 | Arriver à l'étape 2 | « Connexion, titre niveau 1 », puis « Étape 2 sur 5 – Connexion · ChampaShop » | OK |
-| Mauvais mot de passe | _à compléter_ | _à compléter_ |
+| Mauvais mot de passe | « Identifiant ou mot de passe incorrect. Essayez le compte de démo. » ; en revenant sur le champ : « Mot de passe (obligatoire), entrée invalide », suivi du message | OK |
 | Se connecter | « 12 articles de votre compte ont été ajoutés à votre panier. », puis « Panier, titre niveau 1 » | OK |
 | Étape 3 | « Coordonnées, titre niveau 1 » ; champs lus avec leur aide : « Code postal (obligatoire), édition, obligatoire, 5 chiffres, par exemple 10000. » | OK |
-| Envoyer avec un nom vide | _à compléter_ | _à compléter_ |
+| Envoyer avec un nom vide | « 1 erreur à corriger, groupe », puis « Indiquez votre nom., lien » ; le lien mène au champ : « Nom complet (obligatoire), entrée invalide, Erreur : Indiquez votre nom. » | OK |
 | Étape 4 | « Livraison et paiement, titre niveau 1 » ; « Mode de paiement (obligatoire), groupe » ; « Carte, bouton radio, coché, 1 sur 2 » | OK |
 | Confirmer | « Étape 5 sur 5 – Confirmation · ChampaShop », puis « Commande confirmée, titre niveau 1 » | OK |
 
