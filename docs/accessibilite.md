@@ -1,6 +1,6 @@
 # Accessibilité : compte rendu de test
 
-Lighthouse donne 100 sur les 9 pages ([rapports](lighthouse/README.md)), mais il ne détecte qu'une partie des problèmes. Ce document décrit le test au clavier du parcours d'achat, ce qu'il a révélé, et les corrections (issue #46).
+Lighthouse donne 100 sur les 9 pages ([rapports](lighthouse/README.md)), mais il ne détecte qu'une partie des problèmes. Ce document décrit les tests au clavier et au lecteur d'écran du parcours d'achat, ce qu'ils ont révélé, et les corrections (issue #46).
 
 ## Conditions du test clavier
 
@@ -42,26 +42,26 @@ Aucun piège au clavier. Aux étapes 1, 3, 4 et 5, le focus arrive sur le `<h1>`
 | 7 | Formulaire de connexion : champs obligatoires non signalés en texte, et erreur non liée aux champs. | « (obligatoire) » dans les libellés, `aria-invalid` et `aria-describedby`. |
 | 8 | Paiement : l'erreur « Choisissez un mode de paiement » restait affichée après le choix. | Elle disparaît dès qu'un mode est choisi. |
 | 9 | Récapitulatif d'erreurs : bloc nommé mais sans rôle, donc un nom que les lecteurs d'écran peuvent ignorer. | `role="group"` (`ErrorSummary.vue`). |
+| 10 | Trouvé avec NVDA : « Panier27articles » et « SupprimerEssence Mascara… » étaient lus sans espaces, car une partie du texte était dans un élément masqué. | Un seul texte complet dans `aria-label`, qui commence par le texte visible (`app.vue`, `CartLine.vue`). |
 
-Les corrections 2, 3, 4, 5 et 7 sont vérifiées par un test Playwright (« the focus is never lost ») lancé à chaque Pull Request.
+Les corrections 2, 3, 4, 5, 7 et 10 (lien du panier) sont vérifiées par un test Playwright (« the focus is never lost ») lancé à chaque Pull Request.
 
 ## Test au lecteur d'écran
 
-**À faire : ce test n'a pas encore été réalisé.** Les textes ci-dessous sont ceux que le site fournit ; il reste à noter ce que le lecteur d'écran dit vraiment.
+Test réalisé par Ana avec NVDA, dans Chrome sous Windows, le 27/12/2026, sur la préversion de la PR #47. Les textes viennent de la « Visionneuse de parole » de NVDA. Version de NVDA : _à compléter_.
 
-Lecteur d'écran et version : _à compléter_ · Navigateur : _à compléter_ · Date : _à compléter_
-
-| Action | Texte attendu | Entendu |
+| Action | Entendu | Résultat |
 |---|---|---|
-| Ajouter un produit | « Ajouté au panier (quantité : 1) » | _à compléter_ |
-| Ouvrir le panier | « Panier 1 article » sur le lien | _à compléter_ |
-| Supprimer une ligne | « … retiré du panier », puis « Mon panier » | _à compléter_ |
-| Arriver à l'étape 2 | « Connexion », titre de niveau 1 | _à compléter_ |
-| Mauvais mot de passe | « Identifiant ou mot de passe incorrect… » | _à compléter_ |
-| Se connecter | « … articles de votre compte ont été ajoutés à votre panier » | _à compléter_ |
-| Vider « Nom complet » et envoyer | « 1 erreur à corriger », puis le lien « Indiquez votre nom » | _à compléter_ |
-| Choisir le paiement | « Mode de paiement (obligatoire) », « Virement », bouton radio | _à compléter_ |
-| Confirmer | « Commande confirmée », titre de niveau 1 | _à compléter_ |
+| Ajouter un produit | « ✓ Ajouté au panier (quantité : 1). », puis la nouvelle quantité à chaque ajout | OK |
+| Lien du panier | « Panier27articles », en un seul mot | Corrigé (n° 10) |
+| Supprimer une ligne | _à compléter_ | _à compléter_ |
+| Arriver à l'étape 2 | « Connexion, titre niveau 1 », puis « Étape 2 sur 5 – Connexion · ChampaShop » | OK |
+| Mauvais mot de passe | _à compléter_ | _à compléter_ |
+| Se connecter | « 12 articles de votre compte ont été ajoutés à votre panier. », puis « Panier, titre niveau 1 » | OK |
+| Étape 3 | « Coordonnées, titre niveau 1 » ; champs lus avec leur aide : « Code postal (obligatoire), édition, obligatoire, 5 chiffres, par exemple 10000. » | OK |
+| Envoyer avec un nom vide | _à compléter_ | _à compléter_ |
+| Étape 4 | « Livraison et paiement, titre niveau 1 » ; « Mode de paiement (obligatoire), groupe » ; « Carte, bouton radio, coché, 1 sur 2 » | OK |
+| Confirmer | « Étape 5 sur 5 – Confirmation · ChampaShop », puis « Commande confirmée, titre niveau 1 » | OK |
 
 ## Limites connues
 
