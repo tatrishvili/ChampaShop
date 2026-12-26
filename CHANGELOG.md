@@ -4,6 +4,14 @@ Toutes les évolutions notables de ChampaShop sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 versions selon [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [0.2.1] - 2026-12-26
+
+### Corrigé
+- Panier : la remise beauté et les messages du code promo s'affichaient en
+  anglais, avec des montants au format « €9.99 ». Ils sont maintenant en
+  français et formatés comme le reste du récapitulatif (« 9,99 € »). Tests de
+  non-régression ajoutés (#31).
+
 ## [0.2.0] - 2026-12-14
 
 ### Ajouté
@@ -57,6 +65,7 @@ versions selon [Semantic Versioning](https://semver.org/lang/fr/).
   protection des routes, rafraîchissement du token (#21, #7).
 - Scaffold Nuxt 4, CI (lint, typecheck, tests, build) et template de PR.
 
+[0.2.1]: https://github.com/tatrishvili/ChampaShop/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tatrishvili/ChampaShop/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/tatrishvili/ChampaShop/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/tatrishvili/ChampaShop/releases/tag/v0.1.0
