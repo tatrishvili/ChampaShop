@@ -19,8 +19,13 @@
       </p>
       <p v-else class="cart-line__price muted">Chargement du prix…</p>
 
-      <button type="button" class="cart-line__remove" @click="removeLine">
-        Supprimer<span class="sr-only"> {{ name }}</span>
+      <button
+        type="button"
+        class="cart-line__remove"
+        :aria-label="`Supprimer ${name}`"
+        @click="removeLine"
+      >
+        Supprimer
       </button>
     </div>
 

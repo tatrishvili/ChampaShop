@@ -167,7 +167,10 @@ test('invalid credentials: the error is announced and the user stays on the page
 test('the focus is never lost: removed line, step 2, failed sign-in', async ({ page }) => {
   await addFromCatalogue(page, PRODUCT_A, 1)
   await addFromCatalogue(page, PRODUCT_B, 1)
-  await page.getByRole('banner').getByRole('link', { name: /^Panier/ }).press('Enter')
+  const cartLink = page.getByRole('banner').getByRole('link', { name: /^Panier/ })
+  // One readable sentence: NVDA used to read "Panier2articles".
+  await expect(cartLink).toHaveAttribute('aria-label', 'Panier 2 articles')
+  await cartLink.press('Enter')
   const cartHeading = page.getByRole('heading', { level: 1, name: 'Mon panier' })
   await expect(cartHeading).toBeVisible()
 
