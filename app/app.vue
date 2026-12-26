@@ -21,7 +21,7 @@
               <img
                 v-if="auth.user?.image"
                 :src="auth.user.image"
-                :alt="auth.displayName"
+                alt=""
                 class="site-nav__avatar"
                 width="26"
                 height="26"
@@ -34,7 +34,9 @@
           </template>
         </nav>
 
-        <NuxtLink to="/cart" class="cart-pill" aria-label="Voir le panier">
+        <!-- No aria-label: the accessible name ("Panier 3 articles") must
+             contain the visible text, so voice control "click Panier" works. -->
+        <NuxtLink to="/cart" class="cart-pill">
           <svg
             class="cart-pill__icon"
             viewBox="0 0 24 24"
@@ -50,7 +52,9 @@
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <span class="cart-pill__label">Panier</span>
-          <span v-if="cart.count > 0" class="cart-pill__count">{{ cart.count }}</span>
+          <span v-if="cart.count > 0" class="cart-pill__count">
+            {{ cart.count }}<span class="sr-only"> article{{ cart.count > 1 ? 's' : '' }}</span>
+          </span>
         </NuxtLink>
       </div>
     </header>
@@ -359,8 +363,14 @@ watch(
   .brand__name {
     font-size: 1.2rem;
   }
+  /* Hidden visually only: it stays in the link's accessible name. */
   .cart-pill__label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .site-footer__links {
     margin-left: 0;
