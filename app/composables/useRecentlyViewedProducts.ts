@@ -1,3 +1,4 @@
+import type { AsyncData, NuxtError } from '#app'
 import type { RecentlyViewedProduct } from '~/types/dummyjson'
 import { useRecentlyViewedStore } from '~/stores/recently-viewed'
 
@@ -11,6 +12,18 @@ const SELECT_FIELDS = 'id,title,price,thumbnail,rating,stock,discountPercentage'
 export interface UseRecentlyViewedProductsOptions {
   /** Product to hide (the page currently being viewed). */
   excludeId?: () => number | undefined
+}
+
+type RecentlyViewedAsyncData = AsyncData<
+  RecentlyViewedProduct[] | undefined,
+  NuxtError<unknown> | undefined
+>
+
+export interface UseRecentlyViewedProductsReturn {
+  products: RecentlyViewedAsyncData['data']
+  pending: RecentlyViewedAsyncData['pending']
+  error: RecentlyViewedAsyncData['error']
+  refresh: RecentlyViewedAsyncData['refresh']
 }
 
 /**
@@ -27,7 +40,9 @@ export interface UseRecentlyViewedProductsOptions {
  * visit changes the key and triggers a fresh fetch, and two different views
  * (home vs product page exclusion) never share cached data.
  */
-export function useRecentlyViewedProducts(options: UseRecentlyViewedProductsOptions = {}) {
+export function useRecentlyViewedProducts(
+  options: UseRecentlyViewedProductsOptions = {}
+): UseRecentlyViewedProductsReturn {
   const store = useRecentlyViewedStore()
 
   const ids = computed<number[]>(() => {
