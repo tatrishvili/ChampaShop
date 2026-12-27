@@ -1,6 +1,7 @@
 <template>
   <section class="step">
     <h1 ref="heading" class="step__title" tabindex="-1">Panier</h1>
+    <p class="sr-only" role="status">{{ removedMessage }}</p>
 
     <div v-if="cart.isEmpty" class="step__empty">
       <p>Votre panier est vide.</p>
@@ -18,7 +19,7 @@
           {{ cart.lastError ?? '' }}
         </p>
         <ul class="step__lines">
-          <CartLine v-for="item in cart.items" :key="item.productId" :item="item" />
+          <CartLine v-for="item in cart.items" :key="item.productId" :item="item" @removed="onRemoved" />
         </ul>
       </div>
 
@@ -38,12 +39,14 @@ import { inject } from 'vue'
 import CartLine from '../../components/cart/CartLine.vue'
 import CartSummary from '../../components/cart/CartSummary.vue'
 import { CART_HYDRATION_KEY, useCartHydration } from '../../composables/useCartHydration'
+import { useCartRemoval } from '../../composables/useCartRemoval'
 import { useCheckoutStep } from '../../composables/useCheckoutStep'
 import { useCartStore } from '../../stores/cart'
 
 // Step 1: the cart, priced by the promotions engine, quantities editable.
 const cart = useCartStore()
 const { heading } = useCheckoutStep('panier')
+const { removedMessage, onRemoved } = useCartRemoval(heading)
 const { hydrateError, refresh } = inject(CART_HYDRATION_KEY, () => useCartHydration(), true)
 </script>
 

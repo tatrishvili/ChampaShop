@@ -34,9 +34,10 @@
           </template>
         </nav>
 
-        <!-- No aria-label: the accessible name ("Panier 3 articles") must
-             contain the visible text, so voice control "click Panier" works. -->
-        <NuxtLink to="/cart" class="cart-pill">
+        <!-- The label starts with the visible text ("Panier 3"), so voice control
+             "click Panier" works. Built as one string: with separate hidden
+             spans, NVDA read "Panier27articles" as a single word. -->
+        <NuxtLink to="/cart" class="cart-pill" :aria-label="cartLabel">
           <svg
             class="cart-pill__icon"
             viewBox="0 0 24 24"
@@ -52,9 +53,7 @@
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <span class="cart-pill__label">Panier</span>
-          <span v-if="cart.count > 0" class="cart-pill__count">
-            {{ cart.count }}<span class="sr-only"> article{{ cart.count > 1 ? 's' : '' }}</span>
-          </span>
+          <span v-if="cart.count > 0" class="cart-pill__count">{{ cart.count }}</span>
         </NuxtLink>
       </div>
     </header>
@@ -67,9 +66,10 @@
         v-if="cart.mergeMessage"
         type="button"
         class="flash__close"
+        aria-label="Fermer le message"
         @click="cart.setMergeMessage('')"
       >
-        Fermer<span class="sr-only"> le message</span>
+        Fermer
       </button>
     </div>
 
@@ -107,6 +107,10 @@ const cart = useCartStore()
 const auth = useAuthStore()
 const route = useRoute()
 const year = computed(() => new Date().getFullYear())
+const cartLabel = computed<string>(() => {
+  if (cart.count === 0) return 'Panier'
+  return `Panier ${cart.count} article${cart.count > 1 ? 's' : ''}`
+})
 
 // The merge message is set on /connexion and shown on the page the user is
 // sent to: it is cleared on the next navigation after that one.

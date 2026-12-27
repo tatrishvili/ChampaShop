@@ -19,8 +19,13 @@
       </p>
       <p v-else class="cart-line__price muted">Chargement du prix…</p>
 
-      <button type="button" class="cart-line__remove" @click="cart.remove(item.productId)">
-        Supprimer<span class="sr-only"> {{ name }}</span>
+      <button
+        type="button"
+        class="cart-line__remove"
+        :aria-label="`Supprimer ${name}`"
+        @click="removeLine"
+      >
+        Supprimer
       </button>
     </div>
 
@@ -62,20 +67,37 @@ const props = defineProps<{
   item: HydratedItem
 }>()
 
+const emit = defineEmits<{
+  /** The line is gone: the page moves the focus and announces it. */
+  removed: [name: string]
+}>()
+
 const cart = useCartStore()
 
 const name = computed<string>(() => props.item.snapshot?.title ?? `Produit n° ${props.item.productId}`)
 
+function removeLine(): void {
+  const removedName = name.value
+  cart.remove(props.item.productId)
+  emit('removed', removedName)
+}
+
+/** A quantity of 0 removes the line, like the "Supprimer" button. */
+function changeQty(qty: number): void {
+  if (qty <= 0) removeLine()
+  else cart.setQty(props.item.productId, qty)
+}
+
 function decrease(): void {
-  cart.setQty(props.item.productId, props.item.qty - 1)
+  changeQty(props.item.qty - 1)
 }
 
 function increase(): void {
-  cart.setQty(props.item.productId, props.item.qty + 1)
+  changeQty(props.item.qty + 1)
 }
 
 function onQty(value: number): void {
-  cart.setQty(props.item.productId, Number.isNaN(value) ? 0 : value)
+  changeQty(Number.isNaN(value) ? 0 : value)
 }
 </script>
 
@@ -181,9 +203,11 @@ function onQty(value: number): void {
   -webkit-appearance: none;
   margin: 0;
 }
-.stepper__input:focus {
-  outline: none;
-  box-shadow: none;
+/* Inside the border: the stepper has overflow: hidden and would clip it. */
+.stepper__input:focus,
+.stepper__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -3px;
 }
 
 @media (max-width: 480px) {

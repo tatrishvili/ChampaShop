@@ -1,6 +1,7 @@
 <template>
   <div class="cart container">
-    <h1 class="cart__title">Mon panier</h1>
+    <h1 ref="heading" class="cart__title" tabindex="-1">Mon panier</h1>
+    <p class="sr-only" role="status">{{ removedMessage }}</p>
 
     <p v-if="cart.lastError" class="cart__alert" role="alert">{{ cart.lastError }}</p>
 
@@ -18,7 +19,7 @@
         </p>
 
         <ul class="cart__list">
-          <CartLine v-for="item in cart.items" :key="item.productId" :item="item" />
+          <CartLine v-for="item in cart.items" :key="item.productId" :item="item" @removed="onRemoved" />
         </ul>
       </div>
 
@@ -43,11 +44,14 @@
 import { ref } from 'vue'
 import { useCartStore } from '../stores/cart'
 import { useCartHydration } from '../composables/useCartHydration'
+import { useCartRemoval } from '../composables/useCartRemoval'
 import CartLine from '../components/cart/CartLine.vue'
 import CartSummary from '../components/cart/CartSummary.vue'
 
 const cart = useCartStore()
 const code = ref<string>(cart.promoCode)
+const heading = ref<HTMLHeadingElement | null>(null)
+const { removedMessage, onRemoved } = useCartRemoval(heading)
 const { hydrateError, refresh, ready } = useCartHydration()
 
 function applyCode(): void {

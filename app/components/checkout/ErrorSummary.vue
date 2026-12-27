@@ -3,6 +3,7 @@
     v-if="errors.length > 0"
     ref="root"
     class="error-summary"
+    role="group"
     tabindex="-1"
     aria-labelledby="error-summary-title"
   >

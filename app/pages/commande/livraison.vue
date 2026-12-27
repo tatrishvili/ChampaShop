@@ -51,7 +51,8 @@
         </p>
 
         <div class="step__actions">
-          <button type="submit" class="btn" :disabled="pending">
+          <!-- aria-disabled, not disabled: a disabled button loses the focus. -->
+          <button type="submit" class="btn" :aria-disabled="pending">
             {{ pending ? 'Envoi de la commande…' : 'Confirmer la commande' }}
           </button>
           <NuxtLink to="/commande/coordonnees" class="btn btn--ghost">Retour aux coordonnées</NuxtLink>
@@ -66,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import CartSummary from '../../components/cart/CartSummary.vue'
 import ErrorSummary from '../../components/checkout/ErrorSummary.vue'
 import { useCheckoutStep } from '../../composables/useCheckoutStep'
@@ -97,6 +98,14 @@ const errors = ref<FieldError<'payment'>[]>([])
 const summary = ref<InstanceType<typeof ErrorSummary> | null>(null)
 const pending = ref<boolean>(false)
 const submitError = ref<string>('')
+
+// Choosing a method fixes the only possible error of this form.
+watch(
+  () => checkout.payment,
+  () => {
+    errors.value = []
+  }
+)
 
 const paymentError = computed<string | undefined>(() => errors.value[0]?.message)
 

@@ -168,9 +168,10 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: none;
+  /* Dark rose on white: 5.8:1. A pale halo alone is below the 3:1 required. */
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(232, 93, 138, 0.18);
 }
 
 /* ---- Buttons ---------------------------------------------------------- */
