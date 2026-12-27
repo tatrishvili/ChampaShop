@@ -1,6 +1,7 @@
 import type { ComputedRef } from 'vue'
 import type { AsyncData, NuxtError } from '#app'
-import type { Product } from '~/types/dummyjson'
+import type { ApiProduct, Product } from '~/types/dummyjson'
+import { stripReviewerEmails } from '~/utils/reviews'
 
 export interface UseCompareProductsOptions {
   /**
@@ -67,7 +68,7 @@ export function useCompareProducts(
 
       const results = await Promise.allSettled(
         list.map((id) =>
-          $fetch<Product>(`https://dummyjson.com/products/${id}`, {
+          $fetch<ApiProduct>(`https://dummyjson.com/products/${id}`, {
             query: select ? { select } : undefined
           })
         )
@@ -77,7 +78,7 @@ export function useCompareProducts(
       const notFound: number[] = []
       results.forEach((result, index) => {
         const id = list[index]
-        if (result.status === 'fulfilled') products.push(result.value)
+        if (result.status === 'fulfilled') products.push(stripReviewerEmails(result.value))
         else if (id !== undefined && isNotFound(result.reason)) notFound.push(id)
       })
       return { products, notFound }

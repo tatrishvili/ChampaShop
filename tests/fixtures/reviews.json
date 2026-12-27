@@ -1,0 +1,394 @@
+[
+  {
+    "rating": 4,
+    "comment": "Efficace après quelques jours.",
+    "date": "2024-07-21T10:31:00.000Z",
+    "reviewerName": "Alice Faure",
+    "reviewerEmail": "alice.faure1@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Mon indispensable du quotidien.",
+    "date": "2024-07-21T10:31:00.000Z",
+    "reviewerName": "Jules Roux",
+    "reviewerEmail": "jules.roux2@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2024-06-15T18:15:00.000Z",
+    "reviewerName": "Zoé Petit",
+    "reviewerEmail": "zoe.petit3@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, j'attendais une teinte plus claire.",
+    "date": "2024-11-21T19:58:00.000Z",
+    "reviewerName": "Nora Faure",
+    "reviewerEmail": "nora.faure4@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Mon indispensable du quotidien.",
+    "date": "2025-10-04T11:22:00.000Z",
+    "reviewerName": "Alice Fontaine",
+    "reviewerEmail": "alice.fontaine5@example.com"
+  },
+  {
+    "rating": 1,
+    "comment": "Très déçue, je demande un remboursement.",
+    "date": "2025-06-29T12:51:00.000Z",
+    "reviewerName": "Louis Laurent",
+    "reviewerEmail": "louis.laurent6@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Je le rachète pour la troisième fois.",
+    "date": "2025-06-07T19:58:00.000Z",
+    "reviewerName": "Hugo Rousseau",
+    "reviewerEmail": "hugo.rousseau7@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Mon indispensable du quotidien.",
+    "date": "2024-09-10T08:12:00.000Z",
+    "reviewerName": "Manon Laurent",
+    "reviewerEmail": "manon.laurent8@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Livraison rapide et qualité au rendez-vous.",
+    "date": "2024-10-04T08:34:00.000Z",
+    "reviewerName": "Yanis Durand",
+    "reviewerEmail": "yanis.durand9@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-11-05T15:06:00.000Z",
+    "reviewerName": "Nathan Garcia",
+    "reviewerEmail": "nathan.garcia10@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2024-06-23T19:19:00.000Z",
+    "reviewerName": "Sacha Bernard",
+    "reviewerEmail": "sacha.bernard11@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Très bon produit, emballage un peu abîmé.",
+    "date": "2024-06-17T13:07:00.000Z",
+    "reviewerName": "Adam Rousseau",
+    "reviewerEmail": "adam.rousseau12@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfaite, mais un peu cher.",
+    "date": "2025-01-28T13:50:00.000Z",
+    "reviewerName": "Camille Rousseau",
+    "reviewerEmail": "camille.rousseau13@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Fait le travail, mais j'ai connu mieux.",
+    "date": "2024-08-29T10:22:00.000Z",
+    "reviewerName": "Jules Garcia",
+    "reviewerEmail": "jules.garcia14@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2025-02-24T15:07:00.000Z",
+    "reviewerName": "Jules Roux",
+    "reviewerEmail": "jules.roux15@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2024-10-26T09:37:00.000Z",
+    "reviewerName": "Jules Bernard",
+    "reviewerEmail": "jules.bernard16@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Je le rachète pour la troisième fois.",
+    "date": "2024-04-23T16:53:00.000Z",
+    "reviewerName": "Hugo Lambert",
+    "reviewerEmail": "hugo.lambert17@example.com"
+  },
+  {
+    "rating": 1,
+    "comment": "Très déçue, je demande un remboursement.",
+    "date": "2025-06-05T16:19:00.000Z",
+    "reviewerName": "Chloé Petit",
+    "reviewerEmail": "chloe.petit18@example.com"
+  },
+  {
+    "rating": 2,
+    "comment": "Déçu par la tenue du produit.",
+    "date": "2024-03-09T11:14:00.000Z",
+    "reviewerName": "Louis Chevalier",
+    "reviewerEmail": "louis.chevalier19@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Très bon produit, emballage un peu abîmé.",
+    "date": "2025-02-03T19:14:00.000Z",
+    "reviewerName": "Louis Laurent",
+    "reviewerEmail": "louis.laurent20@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Très bon produit, emballage un peu abîmé.",
+    "date": "2024-12-03T14:14:00.000Z",
+    "reviewerName": "Léa Laurent",
+    "reviewerEmail": "lea.laurent21@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2024-03-07T18:32:00.000Z",
+    "reviewerName": "Alice Durand",
+    "reviewerEmail": "alice.durand22@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Livraison rapide et qualité au rendez-vous.",
+    "date": "2024-07-05T13:45:00.000Z",
+    "reviewerName": "Jules Petit",
+    "reviewerEmail": "jules.petit23@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfaite, mais un peu cher.",
+    "date": "2024-03-30T11:25:00.000Z",
+    "reviewerName": "Karim Bernard",
+    "reviewerEmail": "karim.bernard24@example.com"
+  },
+  {
+    "rating": 2,
+    "comment": "Ne correspond pas vraiment aux photos.",
+    "date": "2025-05-03T10:38:00.000Z",
+    "reviewerName": "Alice Rousseau",
+    "reviewerEmail": "alice.rousseau25@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Moyen : la texture ne me convient pas.",
+    "date": "2025-08-21T15:43:00.000Z",
+    "reviewerName": "Inès Bernard",
+    "reviewerEmail": "ines.bernard26@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2025-03-30T16:46:00.000Z",
+    "reviewerName": "Louis Faure",
+    "reviewerEmail": "louis.faure27@example.com"
+  },
+  {
+    "rating": 2,
+    "comment": "Ne correspond pas vraiment aux photos.",
+    "date": "2025-02-11T14:09:00.000Z",
+    "reviewerName": "Alice Chevalier",
+    "reviewerEmail": "alice.chevalier28@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Livraison rapide et qualité au rendez-vous.",
+    "date": "2024-07-25T08:50:00.000Z",
+    "reviewerName": "Manon Martin",
+    "reviewerEmail": "manon.martin29@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Je le rachète pour la troisième fois.",
+    "date": "2024-08-08T08:04:00.000Z",
+    "reviewerName": "Inès Bernard",
+    "reviewerEmail": "ines.bernard30@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Efficace après quelques jours.",
+    "date": "2025-11-05T14:12:00.000Z",
+    "reviewerName": "Emma Martin",
+    "reviewerEmail": "emma.martin31@example.com"
+  },
+  {
+    "rating": 1,
+    "comment": "Très déçue, je demande un remboursement.",
+    "date": "2025-09-10T16:34:00.000Z",
+    "reviewerName": "Tom Bernard",
+    "reviewerEmail": "tom.bernard32@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, j'attendais une teinte plus claire.",
+    "date": "2025-06-01T11:54:00.000Z",
+    "reviewerName": "Jules Durand",
+    "reviewerEmail": "jules.durand33@example.com"
+  },
+  {
+    "rating": 2,
+    "comment": "Déçu par la tenue du produit.",
+    "date": "2025-06-20T19:02:00.000Z",
+    "reviewerName": "Tom Garcia",
+    "reviewerEmail": "tom.garcia34@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2025-09-23T13:03:00.000Z",
+    "reviewerName": "Camille Moreau",
+    "reviewerEmail": "camille.moreau35@example.com"
+  },
+  {
+    "rating": 1,
+    "comment": "Aucun effet constaté.",
+    "date": "2024-08-21T18:47:00.000Z",
+    "reviewerName": "Yanis Garcia",
+    "reviewerEmail": "yanis.garcia36@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Moyen : la texture ne me convient pas.",
+    "date": "2025-03-09T14:18:00.000Z",
+    "reviewerName": "Hugo Fontaine",
+    "reviewerEmail": "hugo.fontaine37@example.com"
+  },
+  {
+    "rating": 1,
+    "comment": "Aucun effet constaté.",
+    "date": "2024-11-09T18:40:00.000Z",
+    "reviewerName": "Yanis Fontaine",
+    "reviewerEmail": "yanis.fontaine38@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Fait le travail, mais j'ai connu mieux.",
+    "date": "2024-04-25T11:20:00.000Z",
+    "reviewerName": "Léa Lambert",
+    "reviewerEmail": "lea.lambert39@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfaite, mais un peu cher.",
+    "date": "2025-08-26T13:19:00.000Z",
+    "reviewerName": "Chloé Garcia",
+    "reviewerEmail": "chloe.garcia40@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, j'attendais une teinte plus claire.",
+    "date": "2025-09-23T14:32:00.000Z",
+    "reviewerName": "Léa Garcia",
+    "reviewerEmail": "lea.garcia41@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Livraison rapide et qualité au rendez-vous.",
+    "date": "2025-01-09T19:29:00.000Z",
+    "reviewerName": "Emma Chevalier",
+    "reviewerEmail": "emma.chevalier42@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2025-06-29T16:39:00.000Z",
+    "reviewerName": "Adam Roux",
+    "reviewerEmail": "adam.roux43@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, j'attendais une teinte plus claire.",
+    "date": "2024-03-15T16:30:00.000Z",
+    "reviewerName": "Nathan Petit",
+    "reviewerEmail": "nathan.petit44@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Mon indispensable du quotidien.",
+    "date": "2024-05-03T18:39:00.000Z",
+    "reviewerName": "Zoé Rousseau",
+    "reviewerEmail": "zoe.rousseau45@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, j'attendais une teinte plus claire.",
+    "date": "2025-06-04T12:35:00.000Z",
+    "reviewerName": "Léa Moreau",
+    "reviewerEmail": "lea.moreau46@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2025-01-09T12:11:00.000Z",
+    "reviewerName": "Zoé Durand",
+    "reviewerEmail": "zoe.durand47@example.com"
+  },
+  {
+    "rating": 1,
+    "comment": "Arrivé cassé, je ne recommande pas.",
+    "date": "2025-04-17T12:15:00.000Z",
+    "reviewerName": "Tom Faure",
+    "reviewerEmail": "tom.faure48@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Livraison rapide et qualité au rendez-vous.",
+    "date": "2024-07-23T14:16:00.000Z",
+    "reviewerName": "Emma Fontaine",
+    "reviewerEmail": "emma.fontaine49@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2024-04-28T14:37:00.000Z",
+    "reviewerName": "Inès Rousseau",
+    "reviewerEmail": "ines.rousseau50@example.com"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2025-08-07T15:17:00.000Z",
+    "reviewerName": "Jade Rousseau",
+    "reviewerEmail": "jade.rousseau51@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Mon indispensable du quotidien.",
+    "date": "2025-09-20T11:15:00.000Z",
+    "reviewerName": "Louis Martin",
+    "reviewerEmail": "louis.martin52@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Mon indispensable du quotidien.",
+    "date": "2025-04-22T15:50:00.000Z",
+    "reviewerName": "Hugo Bernard",
+    "reviewerEmail": "hugo.bernard53@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, j'attendais une teinte plus claire.",
+    "date": "2024-05-13T18:21:00.000Z",
+    "reviewerName": "Jules Bernard",
+    "reviewerEmail": "jules.bernard54@example.com"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfaite, mais un peu cher.",
+    "date": "2024-02-13T09:25:00.000Z",
+    "reviewerName": "Hugo Laurent",
+    "reviewerEmail": "hugo.laurent55@example.com"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande !",
+    "date": "2024-03-21T11:56:00.000Z",
+    "reviewerName": "Chloé Blanc",
+    "reviewerEmail": "chloe.blanc56@example.com"
+  }
+]

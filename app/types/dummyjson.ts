@@ -4,13 +4,25 @@ export interface ProductDimensions {
   depth: number
 }
 
-export interface ProductReview {
+/** A customer review as used by the app: no e-mail address (GDPR). */
+export interface Review {
   rating: number
   comment: string
+  /** ISO 8601 date. */
   date: string
   reviewerName: string
+}
+
+/** A review as DummyJSON returns it. Never store or render it as is. */
+export interface ApiReview extends Review {
   reviewerEmail: string
 }
+
+export type ReviewSort = 'date_desc' | 'date_asc' | 'note_desc' | 'note_asc'
+
+export type StarRating = 1 | 2 | 3 | 4 | 5
+
+export type RatingDistribution = Record<StarRating, { count: number; percent: number }>
 
 export interface ProductMeta {
   createdAt: string
@@ -36,7 +48,7 @@ export interface Product {
   warrantyInformation: string
   shippingInformation: string
   availabilityStatus: string
-  reviews: ProductReview[]
+  reviews: Review[]
   returnPolicy: string
   minimumOrderQuantity: number
   meta: ProductMeta
@@ -49,6 +61,16 @@ export interface ProductsResponse {
   total: number
   skip: number
   limit: number
+}
+
+/** Raw API product: its reviews still carry the reviewers' e-mails. */
+export interface ApiProduct extends Omit<Product, 'reviews'> {
+  reviews: ApiReview[]
+}
+
+/** Raw API list response, see `ApiProduct`. */
+export interface ApiProductsResponse extends Omit<ProductsResponse, 'products'> {
+  products: ApiProduct[]
 }
 
 export interface ProductsCategory {
@@ -72,3 +94,43 @@ export type RecentlyViewedProduct = Pick<
   Product,
   'id' | 'title' | 'price' | 'thumbnail' | 'rating' | 'stock' | 'discountPercentage'
 >
+
+/** One line of a DummyJSON cart (`GET /carts/user/{id}`, `POST /carts/add`). */
+export interface ApiCartProduct {
+  id: number
+  title: string
+  price: number
+  quantity: number
+  total: number
+  discountPercentage: number
+  discountedTotal: number
+  thumbnail: string
+}
+
+/**
+ * A DummyJSON cart. It carries no category and no stock: the cart store fetches
+ * them separately so that the promotions engine and the stock cap stay right.
+ */
+export interface ApiCart {
+  id: number
+  products: ApiCartProduct[]
+  total: number
+  discountedTotal: number
+  userId: number
+  totalProducts: number
+  totalQuantity: number
+}
+
+/** `GET /carts/user/{id}`. */
+export interface UserCartsResponse {
+  carts: ApiCart[]
+  total: number
+  skip: number
+  limit: number
+}
+
+/** Body of `POST /carts/add`. */
+export interface CartsAddBody {
+  userId: number
+  products: { id: number; quantity: number }[]
+}

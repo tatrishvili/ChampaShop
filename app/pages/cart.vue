@@ -1,6 +1,7 @@
 <template>
   <div class="cart container">
-    <h1 class="cart__title">Mon panier</h1>
+    <h1 ref="heading" class="cart__title" tabindex="-1">Mon panier</h1>
+    <p class="sr-only" role="status">{{ removedMessage }}</p>
 
     <p v-if="cart.lastError" class="cart__alert" role="alert">{{ cart.lastError }}</p>
 
@@ -18,7 +19,7 @@
         </p>
 
         <ul class="cart__list">
-          <CartLine v-for="item in cart.items" :key="item.productId" :item="item" />
+          <CartLine v-for="item in cart.items" :key="item.productId" :item="item" @removed="onRemoved" />
         </ul>
       </div>
 
@@ -32,64 +33,36 @@
         </form>
 
         <CartSummary :summary="cart.summary" />
+
+        <NuxtLink to="/commande" class="btn btn--block">Passer commande</NuxtLink>
       </aside>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useCartStore } from '../stores/cart'
-import type { CartProductSnapshot, Product } from '../types/dummyjson'
+import { useCartHydration } from '../composables/useCartHydration'
+import { useCartRemoval } from '../composables/useCartRemoval'
 import CartLine from '../components/cart/CartLine.vue'
 import CartSummary from '../components/cart/CartSummary.vue'
 
 const cart = useCartStore()
 const code = ref<string>(cart.promoCode)
-const hydrateError = ref<boolean>(false)
-
-async function hydrate(): Promise<void> {
-  hydrateError.value = false
-  try {
-    const ids = cart.items.map((i) => i.productId)
-    const snapshots: CartProductSnapshot[] = []
-    for (const id of ids) {
-      const product = await $fetch<Product>(`https://dummyjson.com/products/${id}`)
-      snapshots.push({
-        id: product.id,
-        title: product.title,
-        price: product.price,
-        category: product.category,
-        stock: product.stock,
-        thumbnail: product.thumbnail
-      })
-    }
-    cart.registerProducts(snapshots)
-  } catch {
-    hydrateError.value = true
-  }
-}
+const heading = ref<HTMLHeadingElement | null>(null)
+const { removedMessage, onRemoved } = useCartRemoval(heading)
+const { hydrateError, refresh, ready } = useCartHydration()
 
 function applyCode(): void {
   cart.applyPromo(code.value)
 }
 
-async function refresh(): Promise<void> {
-  await hydrate()
-}
-
-watch(
-  () => cart.items.length,
-  () => {
-    void hydrate()
-  }
-)
-
-await hydrate()
+await ready
 
 useSeoMeta({
-  title: 'Cart — ChampaShop',
-  description: 'Review your ChampaShop cart, apply a promo code and check the total.'
+  title: 'Panier — ChampaShop',
+  description: 'Votre panier ChampaShop : quantités, code promo et total.'
 })
 </script>
 

@@ -13,6 +13,12 @@ const hasActiveFilter = computed(() => {
   const q = query.value
   return Boolean(q.search || q.category) || q.minPrice !== null || q.maxPrice !== null
 })
+
+// Without it the tab shows the bare URL (Lighthouse audit "document-title").
+useSeoMeta({
+  title: 'Catalogue — ChampaShop',
+  description: 'Soins, maquillage et parfums : tout le catalogue ChampaShop.',
+})
 </script>
 
 <template>
@@ -71,6 +77,9 @@ const hasActiveFilter = computed(() => {
 
     <!-- Results. -->
     <template v-else>
+      <!-- Product cards use <h3>: this hidden <h2> keeps the heading levels in
+           order for screen readers (Lighthouse audit "heading-order"). -->
+      <h2 class="sr-only">Produits</h2>
       <div class="product-grid">
         <ProductCard
           v-for="product in data.products"

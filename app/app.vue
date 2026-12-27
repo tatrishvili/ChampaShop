@@ -13,7 +13,7 @@
         <nav class="site-nav" aria-label="Navigation principale">
           <NuxtLink to="/" class="site-nav__link">Accueil</NuxtLink>
           <NuxtLink to="/products" class="site-nav__link">Catalogue</NuxtLink>
-          <NuxtLink v-if="!auth.isAuthenticated" to="/login" class="site-nav__link">
+          <NuxtLink v-if="!auth.isAuthenticated" to="/connexion" class="site-nav__link">
             Connexion
           </NuxtLink>
           <template v-else>
@@ -21,7 +21,7 @@
               <img
                 v-if="auth.user?.image"
                 :src="auth.user.image"
-                :alt="auth.displayName"
+                alt=""
                 class="site-nav__avatar"
                 width="26"
                 height="26"
@@ -34,7 +34,10 @@
           </template>
         </nav>
 
-        <NuxtLink to="/cart" class="cart-pill" aria-label="Voir le panier">
+        <!-- The label starts with the visible text ("Panier 3"), so voice control
+             "click Panier" works. Built as one string: with separate hidden
+             spans, NVDA read "Panier27articles" as a single word. -->
+        <NuxtLink to="/cart" class="cart-pill" :aria-label="cartLabel">
           <svg
             class="cart-pill__icon"
             viewBox="0 0 24 24"
@@ -55,6 +58,21 @@
       </div>
     </header>
 
+    <!-- Cart merge after sign-in (F9). The live region is always present so
+         the message is announced when it appears. -->
+    <div class="container flash" :class="{ 'flash--visible': cart.mergeMessage }">
+      <p class="flash__text" role="status">{{ cart.mergeMessage }}</p>
+      <button
+        v-if="cart.mergeMessage"
+        type="button"
+        class="flash__close"
+        aria-label="Fermer le message"
+        @click="cart.setMergeMessage('')"
+      >
+        Fermer
+      </button>
+    </div>
+
     <main id="main" class="site-main">
       <NuxtPage />
     </main>
@@ -71,7 +89,7 @@
         <nav class="site-footer__links" aria-label="Liens de pied de page">
           <NuxtLink to="/products">Catalogue</NuxtLink>
           <NuxtLink to="/cart">Panier</NuxtLink>
-          <NuxtLink to="/login">Connexion</NuxtLink>
+          <NuxtLink to="/connexion">Connexion</NuxtLink>
         </nav>
         <p class="site-footer__legal muted">© {{ year }} ChampaShop. Tous droits réservés.</p>
       </div>
@@ -80,14 +98,28 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useCartStore } from './stores/cart'
 import { useAuthStore } from './stores/auth'
 import CompareBar from './components/compare/CompareBar.vue'
 
 const cart = useCartStore()
 const auth = useAuthStore()
+const route = useRoute()
 const year = computed(() => new Date().getFullYear())
+const cartLabel = computed<string>(() => {
+  if (cart.count === 0) return 'Panier'
+  return `Panier ${cart.count} article${cart.count > 1 ? 's' : ''}`
+})
+
+// The merge message is set on /connexion and shown on the page the user is
+// sent to: it is cleared on the next navigation after that one.
+watch(
+  () => route.path,
+  (_path, previous) => {
+    if (previous !== undefined && previous !== '/connexion') cart.setMergeMessage('')
+  }
+)
 </script>
 
 <style scoped>
@@ -116,6 +148,34 @@ const year = computed(() => new Date().getFullYear())
 }
 .skip-link:focus {
   transform: translate(-50%, 0);
+}
+
+/* ---- Cart merge message ---------------------------------------------- */
+.flash {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.flash__text {
+  margin: 0;
+}
+.flash--visible {
+  margin-top: 1rem;
+  padding-block: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-success-soft);
+  color: #1d6b48;
+  font-weight: 600;
+}
+.flash__close {
+  margin-left: auto;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* ---- Header ---------------------------------------------------------- */
@@ -307,8 +367,14 @@ const year = computed(() => new Date().getFullYear())
   .brand__name {
     font-size: 1.2rem;
   }
+  /* Hidden visually only: it stays in the link's accessible name. */
   .cart-pill__label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .site-footer__links {
     margin-left: 0;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '../stores/auth'
 
-// Signed-in-only page: the `auth` middleware redirects to /login otherwise.
+// Signed-in-only page: the `auth` middleware redirects to /connexion otherwise.
 definePageMeta({
   middleware: 'auth'
 })
