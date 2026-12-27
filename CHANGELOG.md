@@ -4,6 +4,50 @@ Toutes les évolutions notables de ChampaShop sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 versions selon [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.0.0] - 2026-12-27
+
+### Ajouté
+- **F8 — Avis clients** (#34, #32) sur la fiche produit : note moyenne, tri,
+  filtre par une ou plusieurs notes, réinitialisation, tri et filtres dans
+  l'URL (`?avis_tri=note_desc&avis_notes=4,5`) sans nouvel appel réseau.
+- Histogramme SVG « fait main » (`ReviewHistogram.vue`) : barres utilisables au
+  clavier, pourcentages qui totalisent toujours 100 %.
+- **F9 — Tunnel de commande** (#37, #38) : panier, connexion, coordonnées,
+  livraison et paiement fictif, confirmation avec numéro de commande.
+  Formulaires validés avec Zod, données conservées au retour en arrière.
+- Fusion du panier invité avec celui du compte à la connexion (`mergeCarts`) :
+  la plus grande quantité, plafonnée au stock, avec un message annoncé.
+- Accessibilité du tunnel : focus sur le titre de chaque étape, titre d'onglet
+  « Étape 3 sur 5 – … », `aria-current="step"`, récapitulatif d'erreurs.
+- Tests de bout en bout Playwright sur le build de production, lancés en CI
+  (#39), et seuil de couverture de 90 % imposé sur `promotions.ts`.
+- Site déployé sur Vercel : https://champa-shop.vercel.app
+
+### Modifié
+- La page de connexion passe de `/login` à `/connexion` ; l'ancienne adresse
+  redirige (#38).
+- Couleurs foncées pour respecter le contraste WCAG AA de 4,5:1 (#42, #43).
+- Catalogue : titre d'onglet et ordre des titres corrigés (#43).
+
+### Corrigé
+- La moyenne des avis ignore les notes invalides, comme l'histogramme
+  (#40, #41).
+- Problèmes trouvés au clavier et avec NVDA (#46, #47) : focus peu visible ou
+  perdu, focus absent à l'étape 2, ajout et suppression d'articles non
+  annoncés, lien du panier lu sans espaces.
+
+### Sécurité
+- Les adresses e-mail des auteurs d'avis sont retirées avant le rendu : elles
+  ne sont ni affichées, ni présentes dans le HTML (#32).
+
+### Documentation
+- Rapports Lighthouse : 100 en accessibilité sur les 9 pages mesurées
+  (`docs/lighthouse/`, #43).
+- Compte rendu des tests au clavier et au lecteur d'écran
+  (`docs/accessibilite.md`, #47).
+- README final, fichier `.nvmrc` (#44, #45) et journaux d'usage de l'IA de la
+  semaine 3.
+
 ## [0.2.1] - 2026-12-26
 
 ### Corrigé
@@ -65,6 +109,7 @@ versions selon [Semantic Versioning](https://semver.org/lang/fr/).
   protection des routes, rafraîchissement du token (#21, #7).
 - Scaffold Nuxt 4, CI (lint, typecheck, tests, build) et template de PR.
 
+[1.0.0]: https://github.com/tatrishvili/ChampaShop/compare/v0.2.1...v1.0.0
 [0.2.1]: https://github.com/tatrishvili/ChampaShop/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tatrishvili/ChampaShop/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/tatrishvili/ChampaShop/compare/v0.1.0...v0.1.1
